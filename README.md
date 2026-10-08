@@ -14,6 +14,7 @@
 [![Cost Governance](https://img.shields.io/badge/Optimization-40--60%25_Cost_Reduction-red?style=for-the-badge&logo=redis)](./04_cost_and_governance/)
 [![Agentic RAG](https://img.shields.io/badge/Adaptive_RAG-Self--RAG_%2B_CRAG-teal?style=for-the-badge&logo=openai)](./05_agentic_rag/)
 [![LLMOps](https://img.shields.io/badge/LLMOps-RAGAS_Eval_Gate_(%E2%89%A50.85)-darkgreen?style=for-the-badge&logo=githubactions)](./06_llmops_ragas_eval/)
+[![Jev Architecture](https://img.shields.io/badge/Architecture-Dual--Process_Jev_Gateway-blue)](./07_dual_process_jev_gateway/)
 
 </div>
 
@@ -330,6 +331,41 @@ sequenceDiagram
 
 ---
 
+### Blueprint 7: Dual-Process Decision Gateway (System 1 vs System 2)
+*Reference Spec:* [`07_dual_process_jev_gateway/`](./07_dual_process_jev_gateway/)
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client as Enterprise Application
+    participant Guardrail as OWASP & Noul Guardrail Engine
+    participant Cache as Redis Semantic Cache
+    participant Router as Complexity-Based Model Router (Jev Choice)
+    participant Tier1 as Tier-1 Model (API / 8B Local)
+    participant Tier2 as Tier-2/3 Reasoning Engine (Sonnet / o1)
+
+    Client->>Guardrail: Submit Enterprise Query
+    Guardrail->>Guardrail: Jev Noul Check (<14ms: Injection, PII, Distress)
+    alt High-Risk / Crisis Detected
+        Guardrail-->>Client: Safe Refusal / Escalate to Human Queue
+    else Safe Query
+        Guardrail->>Cache: Check Cosine Similarity
+        alt Cache Hit
+            Cache-->>Client: Instant Cached Response (<5ms)
+        else Cache Miss
+            Guardrail->>Router: Jev Choice Score Query Complexity
+            alt Low Complexity Confidence
+                Router->>Tier1: Execute on Tier-1 ($0.0001)
+                Tier1-->>Client: Sub-second Response
+            else High Complexity
+                Router->>Tier2: Execute Deep Reasoning
+                Tier2-->>Client: Grounded Enterprise Response
+            end
+        end
+    end
+```
+
+---
+
 ## 📈 Quantitative Enterprise ROI & Benchmark Matrix
 
 | Metric Category | Baseline (Unoptimized Enterprise RAG) | Optimized Architecture (Cherukuri Blueprint) | Measured Improvement |
@@ -366,6 +402,9 @@ sequenceDiagram
 ├── 06_llmops_ragas_eval/           # 6-Stage LLMOps Pipeline & Automated RAGAS Eval
 │   ├── README.md                   # CI/CD Quality Gate (>=0.85) & Canary Deployment
 │   └── ragas_eval_pipeline_blueprint.py # Executable Golden Dataset Benchmarking
+├── 07_dual_process_jev_gateway/    # System 1 vs System 2 Dual-Process Decision Gateway
+│   ├── enterprise_jev_gateway_service.py # Executable Jev Gateway Implementation
+│   └── Sri_Cherukuri_Enterprise_Jev_Architecture_Master_Whitepaper.pdf # 8-Page Master Whitepaper
 ├── .gitignore                      # Git Exclusion Rules (Bytecode, Secrets, Env)
 ├── LICENSE                         # Proprietary Reference & Evaluation License
 └── README.md                       # Master Portfolio Showcase & Executive Profile
