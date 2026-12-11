@@ -3,7 +3,7 @@
 <div align="center">
 
 # Sri Cherukuri
-### **Principal GenAI Architect | Forward Deployment Lead (FDE) | Staff AI Engineer**
+### **Principal Forward Deployed Engineer (FDE) | Principal GenAI Architect | Agentic AI Systems**
 📍 Dallas–Fort Worth, TX (Frisco)  
 🔗 [LinkedIn Profile](https://linkedin.com/in/sri-cherukuri-genai-architect) • 💻 [GitHub Portfolio](https://github.com/sricheru/agentic-ai-portfolio) • 🎖️ [Google Skills (27 Certs)](https://skills.google/public_profiles/72d3c0e5-1a82-48d6-943f-0df7395e4263)
 
@@ -14,7 +14,8 @@
 [![Cost Governance](https://img.shields.io/badge/Optimization-40--60%25_Cost_Reduction-red?style=for-the-badge&logo=redis)](./04_cost_and_governance/)
 [![Agentic RAG](https://img.shields.io/badge/Adaptive_RAG-Self--RAG_%2B_CRAG-teal?style=for-the-badge&logo=openai)](./05_agentic_rag/)
 [![LLMOps](https://img.shields.io/badge/LLMOps-RAGAS_Eval_Gate_(%E2%89%A50.85)-darkgreen?style=for-the-badge&logo=githubactions)](./06_llmops_ragas_eval/)
-[![Jev Architecture](https://img.shields.io/badge/Architecture-Dual--Process_Jev_Gateway-blue)](./07_dual_process_jev_gateway/)
+[![Jev Architecture](https://img.shields.io/badge/Architecture-Dual--Process_Jev_Gateway-blue?style=for-the-badge)](./07_dual_process_jev_gateway/)
+[![Enterprise FDE Lab](https://img.shields.io/badge/Enterprise_FDE_Lab-Private_Reference_Suite-navy?style=for-the-badge)](#-key-architectures--flagship-enterprise-deployments)
 
 </div>
 
@@ -24,7 +25,7 @@
 
 **Principal GenAI Architect** with **15+ years of Tier-1 enterprise technology leadership**, dedicated 100% to applied Large Language Model (LLM) systems, autonomous multi-agent orchestration, and production-grade Generative AI since 2023. Architect of **25+ enterprise-grade GenAI reference architectures** and **14 dual-variant multi-agent design patterns** delivering **99.9% availability design**, **85%+ test coverage**, and **40-60% cost optimization** in production.
 
-* **Career Trajectory:** Senior Analyst → Lead Developer → Architect (2008–2022) → Principal Technical Architect II (2022–2023) → **Principal GenAI Architect / Forward Deployment Lead (2023–Present)**.
+* **Career Trajectory:** Senior Analyst → Lead Developer → Architect (2008–2022) → Principal Technical Architect II (2022–2023) → **Principal GenAI Architect & Forward Deployed Engineer (2023–Present)**.
 * **Tier-1 Telecom Pedigree:** 
   * **Charter Communications (Principal Architect II, 2022–2023):** Architected core microservices serving **10M+ subscribers**; reduced system latency by **40%** through distributed systems optimization; established unified mobility framework.
   * **AT&T (Technical Architect, 2008–2022):** Built **AIOps platform** with ML-based anomaly detection/remediation, reducing incident detection time by **70%**; architected mission-critical enterprise platforms serving **20M+ subscribers** at **99.9% uptime**; granted **US Patent #7756878** for enterprise processing architecture.
@@ -36,12 +37,12 @@
 
 | Domain | Technologies |
 | :--- | :--- |
-| **Agentic AI & LLM Orchestration** | LangGraph StateGraph · LangChain · OpenAI GPT-4o · Anthropic Claude 3.5 Sonnet · Google Gemini 1.5/2.0 · Llama 3 · Hugging Face Transformers · LlamaIndex · Semantic Kernel · Few-Shot / Chain-of-Thought Prompting |
-| **RAG & Vector Search** | Qdrant (HNSW) · Chroma · FAISS · Pinecone · Hybrid BM25 + Dense Retrieval · Reciprocal Rank Fusion (RRF) · Cross-Encoder Reranking · Redis Semantic Caching · Embedding Models (OpenAI / Cohere) · Context Window Optimization |
-| **Programming & Frameworks** | Python (Advanced) · TypeScript · JavaScript · FastAPI · React 18 · Next.js 14 · Streamlit · asyncio · Pydantic V2 · Node.js |
-| **Enterprise Integration & Workflow** | Model Context Protocol (MCP Server) · N8N · Kafka · Redis Pub/Sub · Salesforce · ServiceNow · Jira · Slack · HubSpot · PagerDuty · Event-Driven Architectures · HITL Approval Gates |
-| **Security & Governance** | OWASP LLM Top 10 Mitigation · PII/PHI Redaction (spaCy NER) · Prompt Injection XML Sandboxing · Pydantic V2 Output Validation · Microsoft Entra ID (Azure AD) RBAC · Zero-Trust Retrieval |
-| **Cloud & LLMOps** | AWS Bedrock / PrivateLink / EKS · Azure OpenAI / AI Foundry · Google Vertex AI / Gemini API · Docker · Kubernetes · Terraform · GitHub Actions CI/CD · RAGAS · Langfuse (OSS Tracing) · Prometheus · OpenTelemetry · PostgreSQL (Supabase RLS) · Redis |
+| **Agentic AI & LLM Orchestration** | LangGraph StateGraph · LangChain · OpenAI GPT-4o · Anthropic Claude (Sonnet / Haiku) · Google Gemini 2.0/2.5 · AWS Bedrock · Azure AI Foundry · GCP Vertex AI · Claude Code · Cursor · Structured Outputs · Function/Tool Calling |
+| **RAG & Vector Search** | Qdrant (HNSW) · pgvector · Chroma · FAISS · PyMuPDF Intact Table Parsing · Hybrid BM25 + Dense Retrieval · Reciprocal Rank Fusion (RRF) · Cross-Encoder Reranking · Redis OBO Semantic Caching · Parent-Child Chunking |
+| **Programming & Frameworks** | Python 3.12+ (FastAPI, Asyncio, Pydantic V2, Pytest) · TypeScript · JavaScript · React 18 · Next.js 14 · Streamlit · Node.js |
+| **Enterprise Integration & Resilience** | Model Context Protocol (MCP Server) · Dual-Process Caching & Cascaded Routing · Failover Circuit & Loop Breakers · Idempotency & Compensating Sagas · Durable SQLite/PostgreSQL HITL · Token-Bucket Rate Limits (`429`) · Dual Kill Switches (`503`) · Kafka · ServiceNow · Jira |
+| **Security & Governance** | OWASP LLM Top 10 (`LLM01`/`LLM02`/`LLM06`) · GLBA / PII Local Redaction (spaCy NER) · Direct & Indirect Prompt Injection XML Sandboxing · Microsoft Entra ID RBAC/ABAC Pre-Filtering & Instant Revocation · `SR 11-7` Audit Lineage |
+| **Cloud & LLMOps** | AWS Bedrock / PrivateLink / EKS · Azure OpenAI / AI Foundry · GCP Vertex AI / Cloud Run · Docker · Kubernetes · Terraform · GitHub Actions CI/CD · RAGAS (`≥ 0.85`) · `3×3 Pass^3` Regression Gates · Langfuse · Prometheus · OpenTelemetry · PostgreSQL (RLS) · Redis |
 | **Classical ML & Data Science** | Scikit-learn · PyTorch · TensorFlow · spaCy · NLTK · Word2Vec · Knowledge Graphs · Anomaly Detection · Supervised/Unsupervised Learning · CNNs · PEFT / LoRA Fine-Tuning Concepts |
 
 ---
@@ -54,6 +55,7 @@
 | **Full-Stack Enterprise AI Platform** | Multi-Tenant AI SaaS (React 18 + TypeScript + FastAPI + Supabase + Stripe) | **Row Level Security (RLS)**, real-time SSE streaming, handles **10k+ concurrent mock requests** with multi-tenant isolation |
 | **Enterprise Real Estate Valuation Platform** | Commercial Document Analysis & Regulatory Reporting API (FastAPI + Pydantic Clean Arch) | High-throughput batch generation with zero-drift schema compliance and automated SEO enrichment |
 | **N8N Enterprise Automation Hub** | Event-Driven Autonomous Workflows (Salesforce, HubSpot, Slack, Jira) | Webhook orchestration integrating LLMs with CRM lead routing, payload schema validation, and alert dispatching |
+| **Enterprise FDE Production Architecture Suite *(Private Reference Lab)*** | Multi-cloud Full-ADLC blueprints (**AWS Bedrock · Azure AI Foundry · GCP Vertex AI**), zero-leakage RBAC/ABAC & messy-data Hybrid RAG (`PyMuPDF` intact tables, `pgvector` / `Qdrant`, instant role revocation), stateful `LangGraph` multi-agent orchestration (compensating Sagas + durable SQLite/PostgreSQL HITL), probabilistic-vs-deterministic Document Intelligence, schema-drift onboarding DLQ pipelines, and constrained FinOps gateways | Verified **`RAGAS >= 0.85`**, **`3×3 Pass^3 = 100%`** CI regression gates, **`0` ACL / PII leaks**, **`p95 < 150ms`** concurrent load proof, **40–60% token cost reduction**, and `SR 11-7` / `GLBA` / `ECOA` audit controls. *Architecture overview & live technical walkthrough available upon request.* |
 
 ---
 
@@ -95,274 +97,63 @@ All multi-agent patterns feature deterministic state transitions, cycle protecti
 
 ## 🛡️ LLMOps, Cost Governance & Production Engineering Standards
 
-* **40–60% Cost Reduction:** Two-Tier Redis Semantic Caching ($\ge 0.92$ cosine similarity threshold, **<15ms cache latency**, 38% cache hit rate) combined with dynamic model routing (Tier-1: `gpt-4o-mini` / Gemini Flash vs Tier-2/3: `gpt-4o` / Sonnet / o1).
-* **RAGAS CI/CD Quality Gate:** Automated quality evaluation gate requiring Faithfulness $\ge 0.85$ and Answer Relevance $\ge 0.85$ before merging code.
-* **6-Stage LLMOps Pipeline:** GitHub Actions automation featuring linting, security scanning (Bandit, CodeQL, Gitleaks), 85%+ test coverage gates, RAGAS quality checks, Cosign image signing, and canary deployment to AWS EKS.
-* **Langfuse Open-Source LLM Observability:** Self-hosted distributed tracing, prompt versioning, per-model cost dashboards, and RAGAS evaluation integration — zero vendor lock-in.
-* **Adaptive Agentic RAG:** Corrective RAG (CRAG) document grading, query rewrites, and Self-RAG hallucination verification.
-* **Multi-Cloud LLM Gateway:** Unified routing across **AWS Bedrock / PrivateLink**, **Azure OpenAI / AI Foundry**, and **Vertex AI / Gemini API** with automatic failover and cost arbitrage.
-* **99.9% Uptime Infrastructure:** AWS EKS with Horizontal Pod Autoscaling (0–50 pods), circuit breakers, and Prometheus-triggered Helm rollbacks on `error_rate > 1%`.
-* **Zero-Trust AI Guardrails:** spaCy NER PII masking + **Prompt Injection XML Sandboxing** + LLM-as-a-Judge hallucination checking (caught 23% of ambiguous responses) + Pydantic V2 schema enforcement.
+* **40–60% Cost Reduction:** Two-Tier OBO Redis Semantic Caching (`≥ 0.92` cosine similarity threshold, **<15ms cache latency**) combined with cascaded model routing (Tier-1: `gpt-4o-mini` / Gemini Flash / Nova Micro vs. Tier-2: `gpt-4o` / Sonnet / Gemini Pro) and per-tenant spend caps (`429`).
+* **RAGAS & `3×3 Pass^3` CI/CD Quality Gate:** Automated PR evaluation gate requiring `RAGAS Faithfulness ≥ 0.85`, `3×3 Pass^3 = 100%` consistency, `0` ACL/PII leaks, and `v1 → v2` zero-regression verification before merge.
+* **6-Stage LLMOps Pipeline & `CC/CD` Failure Flywheel:** GitHub Actions automation featuring linting, OWASP security scanning (`Bandit`, `CodeQL`, `Gitleaks`), `85%+` test coverage gates, Cosign container signing, `5–10%` canary rollout with auto-rollback, and live failure-to-golden-test calibration.
+* **Langfuse + OpenTelemetry + Prometheus Observability:** Self-hosted distributed tracing, prompt SHA-256 versioning, per-model cost dashboards, and `p95` latency alerts — zero vendor lock-in.
+* **Adaptive Agentic RAG & Fail-Closed Guardrails:** Corrective RAG (CRAG) document grading, bounded query rewrites (`≤ 2`), Self-RAG hallucination verification, `<10ms` zero-LLM inline runtime checks, and safe abstention when evidence is missing.
+* **Multi-Cloud Resilience & Kill Switch:** Unified routing across **AWS Bedrock / PrivateLink**, **Azure OpenAI / AI Foundry**, and **GCP Vertex AI** with `Closed → Open → Half-Open` Failover Circuit Breakers, hard loop/step caps (`max_steps ≤ 8`), and instant dual-layer `AI_KILL_SWITCH` (`503`).
 
 ---
 
-## 📐 Flagship System Design Sequence Blueprints
+## 📐 Flagship System Design Visual Blueprints
 
-### Blueprint 1: Stateful Multi-Agent StateGraph with Checkpointing & HITL
-*Reference Spec:* [`01_agentic_patterns/`](./01_agentic_patterns/)
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Enterprise Operator
-    participant Supervisor as Supervisor / Router Node
-    participant Planner as Hierarchical Planner
-    participant Worker as Specialized Worker Node
-    participant HITL as HITL Approval Gate
-    participant Store as Redis/Postgres Checkpointer
-
-    User->>Supervisor: Goal / Instruction Payload
-    Supervisor->>Store: Save Initial Checkpoint
-    Supervisor->>Planner: Request Decomposed Plan
-    Planner-->>Supervisor: Return ExecutionPlan (Steps 1..N)
-    Supervisor->>Store: Save Plan Checkpoint
-
-    loop For each TaskStep in ExecutionPlan
-        Supervisor->>Worker: Dispatch Step Task
-        Worker->>Worker: ReAct Loop / Tool Execution
-        Worker-->>Supervisor: Return StateDelta (Updates)
-        Supervisor->>Store: Save Node Checkpoint
-
-        opt High-Risk Action Detected (e.g. Infrastructure / Financial Mutation)
-            Worker->>Supervisor: Request Approval Flag
-            Supervisor->>HITL: Suspend Graph (Generate Cryptographic Approval Token)
-            Supervisor->>User: Request Operator Approval Signature
-            User->>HITL: Authorize Action
-            HITL->>Supervisor: Resume Graph Execution from Exact Checkpoint
-        end
-    end
-
-    Supervisor->>Supervisor: Synthesize Final Enterprise Output
-    Supervisor->>Store: Save Final Checkpoint
-    Supervisor-->>User: Verified Response + Full Execution Trace
-```
+### Blueprint 1: Stateful Multi-Agent StateGraph with Durable Checkpointing & HITL
+*Reference Code:* [`01_agentic_patterns/`](./01_agentic_patterns/)  
+![01 Stateful Multi-Agent StateGraph with Durable Checkpointing and HITL](./assets/diagrams/01_stateful_multi_agent_hitl.png)
+* **Key Guarantees:** Typed state reducers (`Annotated[list, operator.add]`) prevent parallel worker overwrites, hard loop/budget breakers (`max_steps ≤ 8`) cap runaway graphs, and durable SQLite/PostgreSQL checkpointing preserves high-risk HITL approvals across pod restarts (`<50ms` recovery).
 
 ---
 
-### Blueprint 2: Zero-Trust Identity-Aware Entra ID RBAC Vector Retrieval
-*Reference Spec:* [`02_vector_retrieval_rbac/`](./02_vector_retrieval_rbac/)
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Enterprise Client
-    participant App as FastAPI Gateway
-    participant Entra as Microsoft Entra ID (OAuth2)
-    participant Filter as Vector RBAC Filter Engine
-    participant VDB as Qdrant Vector DB (HNSW)
-    participant LLM as Enterprise LLM Service
-
-    User->>App: Query + Bearer JWT Token
-    App->>Entra: Validate Token & Extract Claims (Roles, Tenant, Clearance)
-    Entra-->>App: UserSecurityContext
-    App->>Filter: Construct Database Pre-Filter Payload
-    Filter-->>App: Boolean Filter Spec
-
-    par Dense Semantic Search
-        App->>VDB: Query Vector + RBAC Pre-Filter
-        VDB-->>App: Dense Chunks (Cosine Similarity)
-    and Sparse BM25 Search
-        App->>VDB: Query Tokens + RBAC Pre-Filter
-        VDB-->>App: Sparse Chunks (Keyword Match)
-    end
-
-    App->>App: Reciprocal Rank Fusion (RRF k=60) + Cross-Encoder Rerank
-    App->>App: Zero-Trust Post-Retrieval Verification
-    App->>LLM: Synthesize Grounded Response (Authorized Chunks Only)
-    LLM-->>App: Grounded Answer with Source Citations
-    App-->>User: Secure Enterprise Response
-```
+### Blueprint 2: Zero-Trust Identity-Aware RBAC / ABAC Hybrid RAG
+*Reference Code:* [`02_vector_retrieval_rbac/`](./02_vector_retrieval_rbac/)  
+![02 Zero-Trust Identity-Aware RBAC and ABAC Hybrid RAG](./assets/diagrams/02_zero_trust_rbac_hybrid_rag.png)
+* **Key Guarantees:** Enforces caller `(tenant, dept, region, clearance)` and `is_active == True` **inside the index BEFORE Top-K scoring** (zero Top-K starvation or cross-tenant leakage), purges OBO caches instantly upon role revocation, preserves intact Markdown tables, and runs `<10ms` inline citation proof.
 
 ---
 
-### Blueprint 3: Centralized Model Context Protocol (MCP) Tool Gateway
-*Reference Spec:* [`03_mcp_gateway/`](./03_mcp_gateway/)
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Agent as Autonomous Agent
-    participant Gateway as Centralized MCP Gateway
-    participant Policy as Security Policy Engine
-    participant Circuit as Circuit Breaker Manager
-    participant Microservice as Enterprise System (CRM / ERP / DB)
-
-    Agent->>Gateway: JSON-RPC "tools/call" (tool_name, arguments)
-    Gateway->>Policy: Validate Caller Role Permissions & Rate Limits
-    alt Unauthorized Role
-        Policy-->>Gateway: Access Denied (-32001)
-        Gateway-->>Agent: JSON-RPC Security Error
-    else Authorized
-        Gateway->>Circuit: Evaluate Circuit State (CLOSED / OPEN)
-        alt Circuit OPEN (Service Degraded)
-            Circuit-->>Gateway: Fast-Fail Circuit Rejection (-32002)
-            Gateway-->>Agent: JSON-RPC Fast-Fail Error
-        else Circuit CLOSED (Healthy)
-            Gateway->>Microservice: Execute Underlying Tool Operation
-            Microservice-->>Gateway: Execution Result Payload
-            Gateway->>Circuit: Log Successful Invocation
-            Gateway-->>Agent: JSON-RPC ToolResult Payload
-        end
-    end
-```
+### Blueprint 3: Centralized Model Context Protocol (MCP) Tool Gateway with Sagas
+*Reference Code:* [`03_mcp_gateway/`](./03_mcp_gateway/)  
+![03 Centralized Model Context Protocol MCP Tool Gateway with Sagas](./assets/diagrams/03_centralized_mcp_saga_gateway.png)
+* **Key Guarantees:** Splits Read vs. Write tools (`OWASP LLM06`), enforces deterministic `idempotency_key` deduplication so retries never double-bill, wraps downstream legacy SOAP/REST APIs in `Closed → Open → Half-Open` circuit breakers, and auto-reverses partial mutations via compensating Saga `undo_token`s.
 
 ---
 
-### Blueprint 4: Two-Tier Semantic Caching & Dynamic Model Routing
-*Reference Spec:* [`04_cost_and_governance/`](./04_cost_and_governance/)
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Client as Enterprise Application
-    participant Guardrail as OWASP Guardrail Engine
-    participant Cache as Redis Two-Tier Semantic Cache
-    participant Router as Complexity-Based Model Router
-    participant Tier1 as Tier-1 Model (Sub-second / Low Cost)
-    participant Tier2 as Tier-2/3 Reasoning Engine (Sonnet / o1)
-
-    Client->>Guardrail: Submit Query
-    Guardrail->>Guardrail: Check Prompt Injection (LLM01) & PII (LLM06)
-    alt Unsafe Query Detected
-        Guardrail-->>Client: Refusal & Redaction Notice
-    else Safe Query
-        Guardrail->>Cache: Check Cosine Similarity (>= 0.92)
-        alt Semantic Cache Hit
-            Cache-->>Client: Cached Response ($0 API Cost, <120ms Latency)
-        else Semantic Cache Miss
-            Guardrail->>Router: Score Query Complexity (Code, Math, Synthesis)
-            alt Low Complexity (< 0.40)
-                Router->>Tier1: Execute on Tier-1 Model (e.g. GPT-4o-mini)
-                Tier1-->>Cache: Store Vector & Response in Cache
-                Tier1-->>Client: Fast Response (<450ms)
-            else High Complexity (>= 0.40)
-                Router->>Tier2: Execute on Tier-2/3 Reasoning Engine
-                Tier2-->>Cache: Store Vector & Response in Cache
-                Tier2-->>Client: Deep Reasoning Response
-            end
-        end
-    end
-```
+### Blueprint 4: FinOps Semantic Caching, Cascaded Routing, Failover & OWASP Guardrails
+*Reference Code:* [`04_cost_and_governance/`](./04_cost_and_governance/)  
+![04 FinOps Semantic Caching Cascaded Routing Failover and OWASP Guardrails](./assets/diagrams/04_finops_caching_failover_guardrails.png)
+* **Key Guarantees:** Blocks `LLM01` prompt injection and masks `LLM02` PII locally before egress, enforces per-tenant Token-Bucket rate limits & hard daily spend caps (`429`), shifts `60%+` of routine traffic to Tier-1 fast models (`40–60%` savings), and fails over automatically during primary model outages.
 
 ---
 
-### Blueprint 5: Adaptive Agentic RAG (CRAG & Self-RAG)
-*Reference Spec:* [`05_agentic_rag/`](./05_agentic_rag/)
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Enterprise Operator
-    participant Router as Agentic RAG Controller
-    participant VDB as Vector Database (Qdrant/Pinecone)
-    participant Grader as Document Relevance Grader
-    participant Rewriter as Query Rewriter
-    participant Generator as LLM Generator
-    participant Verifier as Hallucination Evaluator
-
-    User->>Router: Complex Technical Query
-    Router->>VDB: Initial Vector Search
-    VDB-->>Router: Retrieved Document Chunks (1..N)
-    
-    Router->>Grader: Evaluate Chunk Relevance
-    Grader-->>Router: Filtered Relevant Chunks
-    
-    alt No Relevant Chunks Found (Context Gap)
-        Router->>Rewriter: Rewrite Query (Query Decomposition)
-        Rewriter-->>Router: Optimized Search Query
-        Router->>VDB: Secondary Search with Rewritten Query
-        VDB-->>Router: Fallback Document Chunks
-    end
-
-    Router->>Generator: Generate Response (Grounded in Verified Chunks)
-    Generator-->>Router: Draft Response
-    Router->>Verifier: Check Factual Grounding (Self-RAG)
-    alt Hallucination Detected
-        Verifier-->>Router: Flag Unsupported Claims
-        Router->>Generator: Re-generate with Strict Grounding Constraint
-        Generator-->>Router: Verified Factual Response
-    end
-    Router-->>User: Grounded Enterprise Answer + Citations
-```
+### Blueprint 5: Adaptive Agentic RAG (CRAG + Self-RAG + Fail-Closed Abstention)
+*Reference Code:* [`05_agentic_rag/`](./05_agentic_rag/)  
+![05 Adaptive Agentic RAG CRAG Self-RAG and Fail-Closed Abstention](./assets/diagrams/05_adaptive_agentic_rag_abstain.png)
+* **Key Guarantees:** Grades retrieved chunks (CRAG), bounds query rewrites (`≤ 2`) to eliminate infinite loops, sandboxes untrusted documents inside `<untrusted_context>`, verifies every factual claim against source chunks (Self-RAG), and **fails closed with explicit abstention** when evidence is insufficient.
 
 ---
 
-### Blueprint 6: 6-Stage LLMOps CI/CD Quality Gate with Automated RAGAS Evaluation
-*Reference Spec:* [`06_llmops_ragas_eval/`](./06_llmops_ragas_eval/)
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as AI Engineer
-    participant Git as GitHub PR / Merge
-    participant Runner as GitHub Actions Runner
-    participant Eval as RAGAS Evaluation Engine
-    participant Registry as Container Registry (Cosign)
-    participant EKS as AWS EKS Cluster
-    participant Prom as Prometheus / OpenTelemetry
-    participant Langfuse as Langfuse OSS Tracing
-
-    Dev->>Git: Push Prompt / Model Changes
-    Git->>Runner: Trigger 6-Stage LLMOps Pipeline
-    Runner->>Runner: 1. Ruff Lint + Mypy Type Check
-    Runner->>Runner: 2. Security Vulnerability Scan (Gitleaks, Bandit)
-    Runner->>Runner: 3. Pytest Unit Tests (>85% Coverage Gate)
-    
-    Runner->>Eval: 4. Execute RAGAS Golden Dataset Benchmarks
-    Eval->>Eval: Compute Faithfulness & Relevance Scores
-    alt Mean Faithfulness < 0.85 (Prompt Regression Detected)
-        Eval-->>Runner: Quality Gate FAILED
-        Runner-->>Dev: Block PR & Alert Team with HTML Eval Report
-    else Quality Gate Passed (>= 0.85)
-        Eval-->>Runner: Quality Gate PASSED
-        Runner->>Registry: 5. Build Container & Sign with Cosign
-        Runner->>EKS: 6. Deploy 10% Canary Pods via Helm
-        EKS->>Prom: Stream Telemetry & Latency Metrics
-        EKS->>Langfuse: Stream LLM Traces, Token Costs & Prompt Versions
-        Prom-->>EKS: Verify Error Rate < 1% & P95 < 1500ms
-        EKS->>EKS: Promote to 100% Production Traffic
-        Runner-->>Dev: Production Release Complete (45min total)
-    end
-```
+### Blueprint 6: 6-Stage LLMOps CI/CD Quality Gate (`RAGAS ≥ 0.85` + `3×3 Pass^3` + `CC/CD`)
+*Reference Code:* [`06_llmops_ragas_eval/`](./06_llmops_ragas_eval/)  
+![06 6-Stage LLMOps CI CD Quality Gate with RAGAS and Pass3](./assets/diagrams/06_llmops_pass3_ragas_cicd_gate.png)
+* **Key Guarantees:** Requires `RAGAS Faithfulness ≥ 0.85`, `3×3 Pass^3 = 100%` consistency, and side-by-side `v1 → v2` zero-regression verification (`exit 1` blocks PR merge), ships signed non-root containers via `5%` canary with auto-rollback, and feeds live failures back into permanent golden test cases (`CC/CD`).
 
 ---
 
-### Blueprint 7: Dual-Process Decision Gateway (System 1 vs System 2)
-*Reference Spec:* [`07_dual_process_jev_gateway/`](./07_dual_process_jev_gateway/)
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Client as Enterprise Application
-    participant Guardrail as OWASP & Noul Guardrail Engine
-    participant Cache as Redis Semantic Cache
-    participant Router as Complexity-Based Model Router (Jev Choice)
-    participant Tier1 as Tier-1 Model (API / 8B Local)
-    participant Tier2 as Tier-2/3 Reasoning Engine (Sonnet / o1)
-
-    Client->>Guardrail: Submit Enterprise Query
-    Guardrail->>Guardrail: Jev Noul Check (<14ms: Injection, PII, Distress)
-    alt High-Risk / Crisis Detected
-        Guardrail-->>Client: Safe Refusal / Escalate to Human Queue
-    else Safe Query
-        Guardrail->>Cache: Check Cosine Similarity
-        alt Cache Hit
-            Cache-->>Client: Instant Cached Response (<5ms)
-        else Cache Miss
-            Guardrail->>Router: Jev Choice Score Query Complexity
-            alt Low Complexity Confidence
-                Router->>Tier1: Execute on Tier-1 ($0.0001)
-                Tier1-->>Client: Sub-second Response
-            else High Complexity
-                Router->>Tier2: Execute Deep Reasoning
-                Tier2-->>Client: Grounded Enterprise Response
-            end
-        end
-    end
-```
+### Blueprint 7: Dual-Process Decision Gateway (System 1 Fast vs. System 2 Reasoning)
+*Reference Code:* [`07_dual_process_jev_gateway/`](./07_dual_process_jev_gateway/)  
+![07 Dual-Process Decision Gateway System 1 Fast vs System 2 Reasoning](./assets/diagrams/07_dual_process_decision_gateway.png)
+* **Key Guarantees:** Runs `<14ms` input safety screening and OBO-isolated cache lookup (`<5ms`, `$0`), routes exact financial math and deterministic policy rules directly to pure Python/SQL (`$0` LLM hallucination), and reserves flagship System 2 reasoning strictly for high-complexity synthesis with fallback protection.
 
 ---
 
@@ -374,7 +165,7 @@ sequenceDiagram
 | **Blended Cost / 1M Tokens** | $12.50 (all queries to GPT-4) | **$2.10** (Two-Tier Cache + Model Routing) | 💰 **83.2% Cost Reduction** |
 | **Retrieval Relevance (F1)** | 0.61 (Dense-only unranked) | **0.86** (Hybrid RRF + Cross-Encoder) | 🎯 **+40.9% Relevance Gain** |
 | **RAGAS Faithfulness Score** | 0.64 (No Grading / Unverified) | **0.94** (Agentic RAG + Self-RAG Gate) | 🛡️ **+46.8% Faithfulness Gain** |
-| **Unauthorized ACL Leakage** | 3.8% (OWASP LLM06 Risk) | **0.00%** (Entra ID RBAC Pre-Filtering) | 🔒 **100% Zero-Trust Isolation** |
+| **Unauthorized ACL Leakage** | 3.8% (OWASP LLM02 / ACL Risk) | **0.00%** (Entra ID RBAC Pre-Filtering) | 🔒 **100% Zero-Trust Isolation** |
 | **Agent Fault Recovery (MTTR)**| 100% loss on container crash | **<50 ms** (Point-in-Time Checkpointer) | 🛡️ **Zero Execution Loss** |
 | **Release Velocity** | 4 hours (Manual QA) | **45 minutes** (6-Stage LLMOps Pipeline) | 🚀 **80% Faster Releases** |
 | **Agent Onboarding (MCP)** | 3 weeks (custom point-to-point) | **< 30 minutes** (Centralized MCP Gateway) | 🔌 **99.7% Faster Integration** |
@@ -384,27 +175,32 @@ sequenceDiagram
 ## 📂 Architecture Reference Blueprints Directory
 
 ```
-├── 01_agentic_patterns/            # Stateful Multi-Agent StateGraph & Checkpointing
-│   ├── README.md                   # Architecture Overview & Sequence Diagrams
-│   └── state_graph_blueprint.py    # Executable Pydantic Schemas & Reducers
-├── 02_vector_retrieval_rbac/       # Identity-Aware Entra ID RBAC Vector Search
-│   ├── README.md                   # Zero-Trust Ingestion & RRF Specifications
-│   └── rbac_rag_blueprint.py       # Executable Pydantic Schemas & ACL Engine
+├── 01_agentic_patterns/            # Stateful Multi-Agent StateGraph, Breakers & HITL
+│   ├── README.md                   # Architecture Overview & Visual Blueprint
+│   └── state_graph_blueprint.py    # Reducers, Loop/Spend Breakers, SQLite Checkpointer & HITL
+├── 02_vector_retrieval_rbac/       # Zero-Trust Identity-Aware RBAC / ABAC Hybrid RAG
+│   ├── README.md                   # Pre-Top-K ACL, OBO Revocation & Intact Tables
+│   └── rbac_rag_blueprint.py       # Entra ID Filters, OBO Cache, RRF & <10ms Runtime Guard
 ├── 03_mcp_gateway/                 # Centralized Model Context Protocol (MCP) Gateway
-│   ├── README.md                   # JSON-RPC 2.0 Specs & Circuit Breaker Logic
-│   └── mcp_gateway_blueprint.py    # Executable Pydantic Schemas & Dispatcher
-├── 04_cost_and_governance/         # Semantic Caching, Model Routing & Guardrails
-│   ├── README.md                   # Two-Tier Cache & OWASP Top 10 Guardrails
-│   └── governance_caching_blueprint.py # Executable Complexity Scorer & Cache Sim
-├── 05_agentic_rag/                 # Adaptive Agentic RAG (Self-RAG & Corrective RAG)
-│   ├── README.md                   # Document Grader, Query Rewriter & Hallucination Verifier
-│   └── agentic_rag_blueprint.py    # Executable Pydantic Schemas & Cyclic Nodes
-├── 06_llmops_ragas_eval/           # 6-Stage LLMOps Pipeline & Automated RAGAS Eval
-│   ├── README.md                   # CI/CD Quality Gate (>=0.85) & Canary Deployment
-│   └── ragas_eval_pipeline_blueprint.py # Executable Golden Dataset Benchmarking
-├── 07_dual_process_jev_gateway/    # System 1 vs System 2 Dual-Process Decision Gateway
-│   ├── enterprise_jev_gateway_service.py # Executable Jev Gateway Implementation
-│   └── Sri_Cherukuri_Enterprise_Jev_Architecture_Master_Whitepaper.pdf # 8-Page Master Whitepaper
+│   ├── README.md                   # Read/Write Split, Idempotency & Compensating Sagas
+│   └── mcp_gateway_blueprint.py    # JSON-RPC 2.0, Circuit Breakers, Saga Undo & Audit Log
+├── 04_cost_and_governance/         # FinOps Semantic Caching, Failover & OWASP Guardrails
+│   ├── README.md                   # Kill Switch (503), Spend Caps (429) & OBO Cache
+│   └── governance_caching_blueprint.py # Complexity Router, Failover Executor & OWASP LLM01/02
+├── 05_agentic_rag/                 # Adaptive Agentic RAG (CRAG + Self-RAG + Fail-Closed)
+│   ├── README.md                   # Grading, <untrusted_context> Sandbox & Abstention
+│   └── agentic_rag_blueprint.py    # Bounded Rewrites (<=2), Fail-Closed Gate & Inline Eval
+├── 06_llmops_ragas_eval/           # 6-Stage LLMOps CI/CD Gate (RAGAS + 3x3 Pass^3 + CC/CD)
+│   ├── README.md                   # v1->v2 Regression Diff, Canary Rollback & Flywheel
+│   └── ragas_eval_pipeline_blueprint.py # RAGAS, Pass^3, Diff Gate & Failure Flywheel
+├── 07_dual_process_jev_gateway/    # System 1 vs. System 2 Dual-Process Decision Gateway
+│   ├── README.md                   # Architecture Overview & 19-Test Verification Guide
+│   ├── enterprise_jev_gateway_service.py # Fast Safety, OBO Cache, Pure Math & Failover
+│   ├── test_enterprise_jev_gateway_service.py # Automated 19-Scenario Pytest Suite
+│   └── Sri_Cherukuri_Enterprise_Jev_Architecture_Master_Whitepaper.pdf # 8-Page Whitepaper
+├── assets/                         # High-Res System Design Visual Blueprints (01–07 PNGs)
+│   ├── generate_diagrams.py        # Reproducible Vector-to-PNG Diagram Generator
+│   └── diagrams/                   # 7 Executive Numbered Architecture Diagrams
 ├── .gitignore                      # Git Exclusion Rules (Bytecode, Secrets, Env)
 ├── LICENSE                         # Proprietary Reference & Evaluation License
 └── README.md                       # Master Portfolio Showcase & Executive Profile
@@ -431,7 +227,7 @@ In strict accordance with corporate intellectual property governance and non-dis
 <div align="center">
 
 **Enterprise GenAI Portfolio of Sri Cherukuri**  
-*Principal GenAI Architect | Forward Deployment Lead (FDE)*  
+*Principal Forward Deployed Engineer (FDE) | Principal GenAI Architect*  
 [LinkedIn](https://linkedin.com/in/sri-cherukuri-genai-architect) • [GitHub](https://github.com/sricheru/agentic-ai-portfolio) • [Google Skills](https://skills.google/public_profiles/72d3c0e5-1a82-48d6-943f-0df7395e4263)
 
 </div>

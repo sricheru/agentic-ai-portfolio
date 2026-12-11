@@ -1,62 +1,34 @@
-# 🛡️ 02. Identity-Aware Entra ID RBAC Vector Retrieval
+# 🛡️ 02. Zero-Trust Identity-Aware RBAC / ABAC Hybrid RAG
 
 [![Domain](https://img.shields.io/badge/Domain-Enterprise_Retrieval_%26_Vector_Search-blue.svg)](#)
 [![Identity](https://img.shields.io/badge/Identity-Microsoft_Entra_ID_(OAuth2)-0078D4.svg)](#)
-[![VectorDB](https://img.shields.io/badge/Vector_Engines-Qdrant_%7C_Chroma_%7C_Pinecone-red.svg)](#)
-[![Algorithm](https://img.shields.io/badge/Search-Hybrid_RRF_(Dense_%2B_Sparse)-green.svg)](#)
+[![VectorDB](https://img.shields.io/badge/Vector_Engines-Qdrant_%7C_pgvector_%7C_OpenSearch-red.svg)](#)
+[![Algorithm](https://img.shields.io/badge/Search-Hybrid_RRF_%2B_Cross--Encoder-green.svg)](#)
 
 ---
 
 ## 🏛️ Architectural Overview
 
-Standard Retrieval-Augmented Generation (RAG) pipelines ingest enterprise documents indiscriminately and query vector databases without user context. This creates critical **data leakage vulnerabilities** (OWASP LLM06 / Sensitive Information Disclosure), where lower-privileged employees retrieve confidential executive memos or HR records simply because the semantic similarity score is high.
+Standard Retrieval-Augmented Generation (RAG) pipelines ingest documents indiscriminately and filter permissions *after* vector search—causing both **Top-K starvation** and **Sensitive Information Disclosure (`OWASP LLM02`)** when unauthorized or superseded policies outrank authorized documents.
 
-This reference architecture implements **Identity-Aware RBAC Vector Retrieval**:
-1. **Token Claims Extraction:** Validates OAuth2 JWT tokens from Microsoft Entra ID (Azure AD) to construct an immutable `UserSecurityContext` (roles, groups, security clearance).
-2. **Database-Level Pre-Filtering:** Compiles user security claims into native vector DB boolean filters (e.g. Qdrant payload queries), preventing unauthorized vector distance calculations.
-3. **Hybrid Search with Reciprocal Rank Fusion (RRF):** Fuses dense embeddings (semantic meaning) and sparse BM25 indices (exact keyword/ID matches) using constant $k=60$.
-4. **Zero-Trust Post-Retrieval Verification:** Enforces a secondary defensive gate before injecting retrieved context into the LLM context window.
+This reference architecture implements **Zero-Trust Identity-Aware RBAC / ABAC Hybrid RAG**:
+1. **Entra ID Claims Extraction (`UserSecurityContext`):** Extracts tenant, department, region, roles, Entra groups, and security clearance from validated OAuth2 JWTs.
+2. **OBO Semantic Cache with Instant Role Revocation (`OBOSemanticCache`):** Keys cached answers by exact caller ACL fingerprint and purges a user's entries instantly (`revoke_user_clearance`) on role demotion.
+3. **Index-Level Pre-Filtering BEFORE Top-K (`VectorDBFilterBuilder`):** Compiles caller `(tenant, clearance, region, roles/groups)` plus `acl.is_active == True` into native database filters *before* similarity scoring—eliminating both unauthorized leakage and superseded document retrieval.
+4. **Hybrid RRF (`k=60`), Cross-Encoder Rerank & Intact Table Expansion:** Fuses dense + sparse BM25 scores, reranks top candidates, and expands parent Markdown tables intact (`expand_parent_tables`) so numeric rows are never split.
+5. **`<10ms` Inline Runtime Guard (`inline_runtime_guard`):** Verifies every cited chunk ID is a strict subset of authorized chunks, scrubs PII (`OWASP LLM02`), and fails closed with safe abstention when no authorized evidence exists.
 
 ---
 
-## 📐 System Sequence Diagram
+## 📐 System Architecture Diagram
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Enterprise User
-    participant App as FastAPI Gateway
-    participant Entra as Microsoft Entra ID
-    participant Filter as RBAC Filter Builder
-    participant VDB as Vector Database (Qdrant/Pinecone)
-    participant LLM as Enterprise LLM Service
-
-    User->>App: Query + Bearer JWT Token
-    App->>Entra: Validate Token & Extract Claims (Tenant, Groups, Clearance)
-    Entra-->>App: UserSecurityContext
-    App->>Filter: Build Vector DB Native Pre-Filter
-    Filter-->>App: Boolean Filter Payload
-
-    par Dense Semantic Search
-        App->>VDB: Query Vector + RBAC Filter
-        VDB-->>App: Dense Candidates (Cosine Rank)
-    and Sparse BM25 Search
-        App->>VDB: Query Keywords + RBAC Filter
-        VDB-->>App: Sparse Candidates (BM25 Rank)
-    end
-
-    App->>App: Reciprocal Rank Fusion (RRF) Ranking
-    App->>App: Zero-Trust Post-Retrieval Validation
-    App->>LLM: Synthesize Answer (Authorized Context + User Query)
-    LLM-->>App: Grounded Response with Citations
-    App-->>User: Authorized Enterprise Output
-```
+![02 Zero-Trust Identity-Aware RBAC and ABAC Hybrid RAG](../assets/diagrams/02_zero_trust_rbac_hybrid_rag.png)
 
 ---
 
 ## 📂 Blueprint Files
 
-* [`rbac_rag_blueprint.py`](./rbac_rag_blueprint.py): Complete, executable Pydantic V2 schemas for security contexts, chunk ACLs, vector filter builders, and RRF algorithms.
+* [`rbac_rag_blueprint.py`](./rbac_rag_blueprint.py): Executable Pydantic V2 models for Entra ID security contexts, OBO cache + instant revocation, pre-Top-K `is_active` ACL filters, Hybrid RRF + Cross-Encoder reranking, intact parent table expansion, and `<10ms` inline citation/PII verification.
 
 ### Quick Verification
 ```bash
@@ -69,7 +41,8 @@ python 02_vector_retrieval_rbac/rbac_rag_blueprint.py
 
 | Specification | Implementation Standard | Enterprise Benefit |
 | :--- | :--- | :--- |
-| **Identity Source** | Microsoft Entra ID (OAuth2/OIDC) | Native enterprise SSO & group membership sync |
-| **Filter Execution** | Database-level payload pre-filtering | Zero computational overhead on forbidden chunks |
-| **Hybrid Ranking** | Reciprocal Rank Fusion ($k=60$) | Combines semantic nuance with exact acronym precision |
-| **Security Standard** | OWASP Top 10 for LLMs (LLM06 Mitigation) | 100% data boundary isolation across tenants and roles |
+| **Identity Source** | Microsoft Entra ID (Tenant / Dept / Region / Clearance) | Native enterprise SSO & multi-attribute ABAC enforcement |
+| **Filter Execution** | Pre-Top-K Index Filter (`ACL + is_active == True`) | Zero unauthorized leakage, zero Top-K starvation, zero stale docs |
+| **Cache Governance** | OBO ACL-Keyed Cache + `revoke_user_clearance()` | Instant zero-lag revocation when employee permissions change |
+| **Hybrid & Tables** | Reciprocal Rank Fusion (`k=60`) + Intact Parent Tables | Preserves exact keywords and multi-column financial tables |
+| **Security Standard** | `OWASP LLM02` Mitigation + `<10ms` Runtime Guard | Strict `cited_ids ⊆ authorized_ids` proof + PII scrubbing |

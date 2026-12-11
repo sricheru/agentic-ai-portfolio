@@ -112,3 +112,47 @@ def test_legal_clause_evaluate(gateway):
     
     resp3 = asyncio.run(gateway.evaluate_legal_clause("3", "UNLIMITED_INDEMNIFICATION", "unlimited"))
     assert resp3.action_lane == "HUMAN_SENIOR_COUNSEL"
+
+
+def test_chat_obo_cache_isolation_and_revocation(gateway):
+    req_a = UserChatRequest(user_id="u1", session_id="s1", tenant_id="tenant_a", user_role="Analyst", query="What is my routing number?")
+    req_b = UserChatRequest(user_id="u2", session_id="s2", tenant_id="tenant_b", user_role="Analyst", query="What is my routing number?")
+    asyncio.run(gateway.process_chat(req_a))
+    # Same tenant + role hits OBO cache
+    resp_a2 = asyncio.run(gateway.process_chat(req_a))
+    assert "semantic_cache_hit_ms" in resp_a2.latency_breakdown_ms
+    # Different tenant NEVER hits Tenant A's OBO cache
+    resp_b = asyncio.run(gateway.process_chat(req_b))
+    assert "semantic_cache_hit_ms" not in resp_b.latency_breakdown_ms
+    # Instant role revocation purges cache
+    purged = gateway.revoke_role_cache("tenant_a", "Analyst")
+    assert purged == 1
+
+
+def test_chat_deterministic_pure_python_math_fast_path(gateway):
+    req = UserChatRequest(user_id="u7", session_id="s7", query="Calculate 15% of 4200")
+    resp = asyncio.run(gateway.process_chat(req))
+    assert resp.status == "OK"
+    assert resp.tier_utilized == "API_OR_8B"
+    assert "630.00" in resp.output
+    assert "deterministic_code_ms" in resp.latency_breakdown_ms
+
+
+def test_chat_pii_redacted_before_llm_egress(gateway):
+    req = UserChatRequest(user_id="u8", session_id="s8", query="dispute charge for SSN 123-45-6789 on my credit card")
+    resp = asyncio.run(gateway.process_chat(req))
+    assert resp.status == "OK"
+    assert "123-45-6789" not in resp.output
+    assert "[REDACTED_SSN]" in resp.output
+    assert "pii_redaction_ms" in resp.latency_breakdown_ms
+
+
+def test_chat_frontier_automatic_failover_breaker(gateway):
+    gateway.simulate_primary_outage = True
+    req = UserChatRequest(user_id="u9", session_id="s9", query="Analyze complex multi-variable treasury portfolio synthesis")
+    resp = asyncio.run(gateway.process_chat(req))
+    assert resp.status == "OK"
+    assert resp.tier_utilized == "FRONTIER"
+    assert "Fallback Frontier Provider" in resp.output
+    assert "failover_breaker_triggered_ms" in resp.latency_breakdown_ms
+

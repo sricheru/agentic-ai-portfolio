@@ -1,69 +1,48 @@
-# 🤖 05. Adaptive Agentic RAG (Self-RAG & Corrective RAG)
+# 🤖 05. Adaptive Agentic RAG (CRAG + Self-RAG + Fail-Closed Abstention)
 
 [![Domain](https://img.shields.io/badge/Domain-Agentic_RAG_%26_Self--Correction-blue.svg)](#)
-[![Pattern](https://img.shields.io/badge/Pattern-Corrective_RAG_(CRAG)_%2B_Self--RAG-green.svg)](#)
-[![Grading](https://img.shields.io/badge/Grading-Autonomous_Document_Filter-orange.svg)](#)
-[![Verification](https://img.shields.io/badge/Defense-Hallucination_Evaluator-purple.svg)](#)
+[![Pattern](https://img.shields.io/badge/Pattern-CRAG_%2B_Self--RAG_%2B_Fail--Closed-green.svg)](#)
+[![Security](https://img.shields.io/badge/Defense-Untrusted_Context_Sandbox-orange.svg)](#)
+[![Verification](https://img.shields.io/badge/Eval-%3C10ms_Inline_Citation_%26_Math_Proof-purple.svg)](#)
 
 ---
 
 ## 🏛️ Architectural Overview
 
-Standard passive RAG systems blindly accept whatever documents a vector database returns, inject potentially irrelevant or noisy context into the LLM prompt, and hallucinate when the retrieved data is incomplete.
+Passive RAG pipelines blindly inject irrelevant or prompt-injected chunks into the LLM window and hallucinate confident-sounding guesses whenever evidence is missing.
 
-This reference architecture implements **Adaptive Agentic RAG**:
-1. **Autonomous Document Grading (CRAG):** Evaluates retrieved document chunks individually using LLM-as-a-Judge to classify each as `RELEVANT`, `IRRELEVANT`, or `AMBIGUOUS`.
-2. **Dynamic Query Rewriting & Multi-Hop Fallback:** If zero chunks pass the relevance threshold, the agent pauses generation, rewrites the search query using query decomposition, and triggers secondary retrieval (e.g. Vector DB fallback or Web search).
-3. **Self-RAG Hallucination Verification:** Inspects the synthesized response against the authorized source chunks to ensure 100% factual grounding before returning output to the user.
-4. **Graph Cyclic Routing:** Implemented as a stateful LangGraph node graph with bounded iteration counts.
+This reference architecture implements **Adaptive Agentic RAG with Fail-Closed Safety**:
+1. **Corrective RAG Document Grading (`RetrievalGrader`):** Grades each retrieved chunk (`RELEVANT` / `IRRELEVANT` / `AMBIGUOUS`) and discards noisy context before synthesis.
+2. **Bounded Query Rewriting (`max_rewrites ≤ 2`):** Decomposes and rewrites queries on context gaps with a strict hard cap of 2 rewrites to prevent infinite retrieval loops.
+3. **Fail-Closed Safe Abstention Gate:** When rewrites are exhausted with zero relevant verified chunks, the controller **halts and abstains explicitly** (`abstained=True`) instead of guessing.
+4. **`<untrusted_context>` XML Sandboxing (`sandbox_untrusted_context`):** Isolates retrieved documents inside `<untrusted_context>` boundaries and strips indirect prompt-injection directives embedded in external files.
+5. **Self-RAG Grounding + `<10ms` Inline Runtime Evaluator:** Validates claims against source chunks (`HallucinationEvaluator`) and executes a `<10ms` deterministic citation-subset and numeric-consistency proof (`InlineRuntimeEvaluator`) before output release.
 
 ---
 
-## 📐 System Sequence Diagram
+## 📐 System Architecture Diagram
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Enterprise Operator
-    participant Router as Agentic RAG Controller
-    participant VDB as Vector Database (Qdrant/Pinecone)
-    participant Grader as Document Relevance Grader
-    participant Rewriter as Query Rewriter
-    participant Generator as LLM Generator
-    participant Verifier as Hallucination Evaluator
-
-    User->>Router: Complex Technical Query
-    Router->>VDB: Initial Vector Search
-    VDB-->>Router: Retrieved Document Chunks (1..N)
-    
-    Router->>Grader: Evaluate Chunk Relevance
-    Grader-->>Router: Filtered Relevant Chunks
-    
-    alt No Relevant Chunks Found (Context Gap)
-        Router->>Rewriter: Rewrite Query (Query Decomposition)
-        Rewriter-->>Router: Optimized Search Query
-        Router->>VDB: Secondary Search with Rewritten Query
-        VDB-->>Router: Fallback Document Chunks
-    end
-
-    Router->>Generator: Generate Response (Grounded in Verified Chunks)
-    Generator-->>Router: Draft Response
-    Router->>Verifier: Check Factual Grounding (Self-RAG)
-    alt Hallucination Detected
-        Verifier-->>Router: Flag Unsupported Claims
-        Router->>Generator: Re-generate with Strict Grounding Constraint
-        Generator-->>Router: Verified Factual Response
-    end
-    Router-->>User: Grounded Enterprise Answer + Citations
-```
+![05 Adaptive Agentic RAG CRAG Self-RAG and Fail-Closed Abstention](../assets/diagrams/05_adaptive_agentic_rag_abstain.png)
 
 ---
 
 ## 📂 Blueprint Files
 
-* [`agentic_rag_blueprint.py`](./agentic_rag_blueprint.py): Complete, executable Pydantic V2 state models, Document Graders, Query Rewriters, Hallucination Evaluators, and cyclic execution controller.
+* [`agentic_rag_blueprint.py`](./agentic_rag_blueprint.py): Executable Pydantic V2 state graph implementing CRAG grading, bounded query rewriting (`≤ 2`), fail-closed abstention, `<untrusted_context>` indirect-injection sandboxing, Self-RAG verification, and `<10ms` inline citation/math verification.
 
 ### Quick Verification
 ```bash
 python 05_agentic_rag/agentic_rag_blueprint.py
 ```
+
+---
+
+## 📊 Key Architectural Specifications
+
+| Specification | Implementation Standard | Enterprise Benefit |
+| :--- | :--- | :--- |
+| **Chunk Filtering** | Corrective RAG (`RetrievalGrader`) | Strips noisy chunks prior to LLM token spend |
+| **Loop Protection** | Bounded `max_rewrites ≤ 2` | Eliminates runaway rewrite cycles |
+| **Zero-Guess Safety** | Fail-Closed Abstention (`abstained=True`) | Refuses safely when verified evidence is absent |
+| **Injection Defense** | `<untrusted_context>` XML Sandboxing | Neutralizes indirect prompt injections hidden in documents |
+| **Inline Verification** | Self-RAG + `<10ms` Citation & Numeric Proof | Guarantees every citation and number maps to verified sources |
