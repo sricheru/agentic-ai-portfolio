@@ -3,7 +3,7 @@
 <div align="center">
 
 # Sri Cherukuri
-### **Forward Deployed Engineer (FDE) | Principal GenAI Architect | Agentic AI Systems**
+### **Forward Deployed Engineer (FDE) | Principal GenAI Architect**
 📍 Dallas–Fort Worth, TX (Frisco)  
 🔗 [LinkedIn Profile](https://linkedin.com/in/sri-cherukuri-genai-architect) • 💻 [GitHub Portfolio](https://github.com/sricheru/agentic-ai-portfolio) • 🎖️ [Google Skills (27 Certs)](https://skills.google/public_profiles/72d3c0e5-1a82-48d6-943f-0df7395e4263)
 
