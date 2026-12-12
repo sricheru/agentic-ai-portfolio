@@ -1,7 +1,7 @@
 """
 ================================================================================
 Enterprise Architecture Blueprint: Stateful Multi-Agent StateGraph
-Author: Sri Cherukuri — Principal Forward Deployed Engineer (FDE) & Principal GenAI Architect
+Author: Sri Cherukuri — Forward Deployed Engineer (FDE) & Principal GenAI Architect
 Domain: Multi-Agent Orchestration, Loop/Spend Breakers & Durable HITL Persistence
 ================================================================================
 Overview:

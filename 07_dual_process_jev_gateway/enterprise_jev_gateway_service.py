@@ -1,6 +1,6 @@
 """
 Enterprise Jev Decision & Orchestration Platform (Production Gateway Service)
-Author: Sri Cherukuri — Principal Forward Deployed Engineer (FDE) & Principal GenAI Architect
+Author: Sri Cherukuri — Forward Deployed Engineer (FDE) & Principal GenAI Architect
 Pedigree: 15+ Yrs Tier-1 Distributed Scale (AT&T 20M+ Users, US Patent #7756878)
 
 Architecture Creed: "LLM writes, Jev decides, Code acts."

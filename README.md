@@ -3,7 +3,7 @@
 <div align="center">
 
 # Sri Cherukuri
-### **Principal Forward Deployed Engineer (FDE) | Principal GenAI Architect | Agentic AI Systems**
+### **Forward Deployed Engineer (FDE) | Principal GenAI Architect | Agentic AI Systems**
 📍 Dallas–Fort Worth, TX (Frisco)  
 🔗 [LinkedIn Profile](https://linkedin.com/in/sri-cherukuri-genai-architect) • 💻 [GitHub Portfolio](https://github.com/sricheru/agentic-ai-portfolio) • 🎖️ [Google Skills (27 Certs)](https://skills.google/public_profiles/72d3c0e5-1a82-48d6-943f-0df7395e4263)
 
@@ -43,7 +43,7 @@
 | **Enterprise Integration & Resilience** | Model Context Protocol (MCP Server) · Dual-Process Caching & Cascaded Routing · Failover Circuit & Loop Breakers · Idempotency & Compensating Sagas · Durable SQLite/PostgreSQL HITL · Token-Bucket Rate Limits (`429`) · Dual Kill Switches (`503`) · Kafka · ServiceNow · Jira |
 | **Security & Governance** | OWASP LLM Top 10 (`LLM01`/`LLM02`/`LLM06`) · GLBA / PII Local Redaction (spaCy NER) · Direct & Indirect Prompt Injection XML Sandboxing · Microsoft Entra ID RBAC/ABAC Pre-Filtering & Instant Revocation · `SR 11-7` Audit Lineage |
 | **Cloud & LLMOps** | AWS Bedrock / PrivateLink / EKS · Azure OpenAI / AI Foundry · GCP Vertex AI / Cloud Run · Docker · Kubernetes · Terraform · GitHub Actions CI/CD · RAGAS (`≥ 0.85`) · `3×3 Pass^3` Regression Gates · Langfuse · Prometheus · OpenTelemetry · PostgreSQL (RLS) · Redis |
-| **Classical ML & Data Science** | Scikit-learn · PyTorch · TensorFlow · spaCy · NLTK · Word2Vec · Knowledge Graphs · Anomaly Detection · Supervised/Unsupervised Learning · CNNs · PEFT / LoRA Fine-Tuning Concepts |
+| **Applied ML & Data Science** | PyTorch · Scikit-learn · spaCy NER · Knowledge Graphs · Anomaly Detection · PEFT / LoRA Fine-Tuning |
 
 ---
 
@@ -51,7 +51,7 @@
 
 | Enterprise System / Platform | Architecture & Technical Stack | Scale & Measured Impact |
 | :--- | :--- | :--- |
-| **Executive Multimodal Intelligence Platform** | Gemini 1.5 Flash Multimodal Vision, Clean Architecture, Pydantic V2 | **<150–250ms P95 latency** for real-time document intelligence & executive entity resolution |
+| **Executive Multimodal Intelligence Platform** | Gemini 1.5 Flash Multimodal Vision, Clean Architecture, Pydantic V2 | Strict Pydantic V2 schema validation & structured executive entity extraction |
 | **Full-Stack Enterprise AI Platform** | Multi-Tenant AI SaaS (React 18 + TypeScript + FastAPI + Supabase + Stripe) | **Row Level Security (RLS)**, real-time SSE streaming, handles **10k+ concurrent mock requests** with multi-tenant isolation |
 | **Enterprise Real Estate Valuation Platform** | Commercial Document Analysis & Regulatory Reporting API (FastAPI + Pydantic Clean Arch) | High-throughput batch generation with zero-drift schema compliance and automated SEO enrichment |
 | **N8N Enterprise Automation Hub** | Event-Driven Autonomous Workflows (Salesforce, HubSpot, Slack, Jira) | Webhook orchestration integrating LLMs with CRM lead routing, payload schema validation, and alert dispatching |
@@ -157,18 +157,18 @@ All multi-agent patterns feature deterministic state transitions, cycle protecti
 
 ---
 
-## 📈 Quantitative Enterprise ROI & Benchmark Matrix
+## 📈 Reference Benchmark & Modeled ROI Matrix *(Architecture Lab)*
 
-| Metric Category | Baseline (Unoptimized Enterprise RAG) | Optimized Architecture (Cherukuri Blueprint) | Measured Improvement |
+| Metric Category | Baseline (Unoptimized Enterprise RAG) | Optimized Architecture (Reference Blueprint) | Modeled / Benchmarked Gain |
 | :--- | :--- | :--- | :--- |
-| **P95 Latency (Cached)** | 1,850 ms (full LLM round-trip) | **118 ms** (Redis Semantic Cache Hit) | ⚡ **93.6% Latency Reduction** |
-| **Blended Cost / 1M Tokens** | $12.50 (all queries to GPT-4) | **$2.10** (Two-Tier Cache + Model Routing) | 💰 **83.2% Cost Reduction** |
-| **Retrieval Relevance (F1)** | 0.61 (Dense-only unranked) | **0.86** (Hybrid RRF + Cross-Encoder) | 🎯 **+40.9% Relevance Gain** |
-| **RAGAS Faithfulness Score** | 0.64 (No Grading / Unverified) | **0.94** (Agentic RAG + Self-RAG Gate) | 🛡️ **+46.8% Faithfulness Gain** |
-| **Unauthorized ACL Leakage** | 3.8% (OWASP LLM02 / ACL Risk) | **0.00%** (Entra ID RBAC Pre-Filtering) | 🔒 **100% Zero-Trust Isolation** |
-| **Agent Fault Recovery (MTTR)**| 100% loss on container crash | **<50 ms** (Point-in-Time Checkpointer) | 🛡️ **Zero Execution Loss** |
-| **Release Velocity** | 4 hours (Manual QA) | **45 minutes** (6-Stage LLMOps Pipeline) | 🚀 **80% Faster Releases** |
-| **Agent Onboarding (MCP)** | 3 weeks (custom point-to-point) | **< 30 minutes** (Centralized MCP Gateway) | 🔌 **99.7% Faster Integration** |
+| **P95 Latency (Cached)** | Full LLM round-trip | **<15 ms local lookup** (Redis OBO Semantic Cache Hit) | ⚡ **Sub-15ms Instant Cache Hit** |
+| **Blended Token Cost** | 100% queries routed to flagship models | **60%+ traffic shifted off flagship** (OBO Cache + Cascaded Router) | 💰 **40–60% Modeled Cost Savings** |
+| **Retrieval Relevance (F1)** | Dense-only unranked | **Hybrid BM25 + Dense (RRF) + Cross-Encoder** | 🎯 **Verified High-Recall Ranking** |
+| **RAGAS Faithfulness Score** | Unverified passive generation | **≥ 0.85 Gate + `3×3 Pass^3 = 100%`** (Agentic RAG + Self-RAG) | 🛡️ **Zero-Regression CI Enforcement** |
+| **Unauthorized ACL Leakage** | Post-retrieval filtering (leak / starvation risk) | **0.00%** (Pre-Top-K Entra ID RBAC/ABAC + Instant Revocation) | 🔒 **100% Zero-Trust Isolation** |
+| **Agent Fault Recovery (MTTR)**| State lost on container crash | **<50 ms** (Durable SQLite/PostgreSQL Checkpointer) | 🛡️ **Zero Execution Loss** |
+| **Release Velocity** | Manual QA & prompt spot-checks | **Automated 6-Stage LLMOps CI/CD Gate** | 🚀 **Deterministic Zero-Drift Releases** |
+| **Agent Onboarding (MCP)** | Custom point-to-point REST/SOAP adapters | **< 30 minutes** (Reusable JSON-RPC/SSE MCP Schemas) | 🔌 **Standardized Tool Registration** |
 
 ---
 
@@ -227,7 +227,7 @@ In strict accordance with corporate intellectual property governance and non-dis
 <div align="center">
 
 **Enterprise GenAI Portfolio of Sri Cherukuri**  
-*Principal Forward Deployed Engineer (FDE) | Principal GenAI Architect*  
+*Forward Deployed Engineer (FDE) | Principal GenAI Architect*  
 [LinkedIn](https://linkedin.com/in/sri-cherukuri-genai-architect) • [GitHub](https://github.com/sricheru/agentic-ai-portfolio) • [Google Skills](https://skills.google/public_profiles/72d3c0e5-1a82-48d6-943f-0df7395e4263)
 
 </div>

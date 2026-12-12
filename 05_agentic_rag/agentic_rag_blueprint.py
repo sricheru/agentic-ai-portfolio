@@ -1,7 +1,7 @@
 """
 ================================================================================
 Enterprise Architecture Blueprint: Adaptive Agentic RAG (CRAG + Self-RAG + Fail-Closed)
-Author: Sri Cherukuri — Principal Forward Deployed Engineer (FDE) & Principal GenAI Architect
+Author: Sri Cherukuri — Forward Deployed Engineer (FDE) & Principal GenAI Architect
 Domain: Agentic Retrieval-Augmented Generation, Context Sandboxing & Fail-Closed Abstention
 ================================================================================
 Overview:

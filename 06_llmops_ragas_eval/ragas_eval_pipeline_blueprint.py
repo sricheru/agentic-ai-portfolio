@@ -1,7 +1,7 @@
 """
 ================================================================================
 Enterprise Architecture Blueprint: 6-Stage LLMOps CI/CD Gate (RAGAS + 3x3 Pass^3 + CC/CD)
-Author: Sri Cherukuri — Principal Forward Deployed Engineer (FDE) & Principal GenAI Architect
+Author: Sri Cherukuri — Forward Deployed Engineer (FDE) & Principal GenAI Architect
 Domain: LLMOps CI/CD, Automated Quality Gates, Canary Rollback & Failure Flywheel
 ================================================================================
 Overview:

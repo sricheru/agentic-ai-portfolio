@@ -1,7 +1,7 @@
 """
 ================================================================================
 Enterprise Architecture Blueprint: Zero-Trust Identity-Aware RBAC / ABAC Hybrid RAG
-Author: Sri Cherukuri — Principal Forward Deployed Engineer (FDE) & Principal GenAI Architect
+Author: Sri Cherukuri — Forward Deployed Engineer (FDE) & Principal GenAI Architect
 Domain: Enterprise Retrieval, Pre-Top-K ACL Filtering & Instant Role Revocation
 ================================================================================
 Overview:

@@ -1,7 +1,7 @@
 """
 ================================================================================
 Enterprise Architecture Blueprint: FinOps Semantic Caching, Routing, Failover & Guardrails
-Author: Sri Cherukuri — Principal Forward Deployed Engineer (FDE) & Principal GenAI Architect
+Author: Sri Cherukuri — Forward Deployed Engineer (FDE) & Principal GenAI Architect
 Domain: Cost Governance, LLMOps & Production Resilience
 ================================================================================
 Overview:

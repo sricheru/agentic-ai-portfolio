@@ -1,7 +1,7 @@
 """
 ================================================================================
 Enterprise Architecture Blueprint: Centralized Model Context Protocol (MCP) Gateway
-Author: Sri Cherukuri — Principal Forward Deployed Engineer (FDE) & Principal GenAI Architect
+Author: Sri Cherukuri — Forward Deployed Engineer (FDE) & Principal GenAI Architect
 Domain: Standardized Tool Interoperability, Idempotency, Circuit Breakers & Sagas
 ================================================================================
 Overview:
